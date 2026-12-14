@@ -1,0 +1,27 @@
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = 'Main'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 16
+}
+
+tasks.register('verifyMatrices', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'MatrixTest'
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyMatrices')
+}
+
+tasks.named('run') {
+    standardInput = System.in
+    systemProperty 'file.encoding', 'UTF-8'
+}
